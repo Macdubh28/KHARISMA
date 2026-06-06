@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="KHARISMA — l'art du charisme, forgé par le stoïcisme.">
+<title>KHARISMA — χάρις</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/kharisma.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KHARISMA">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="grec">χάρις</div>
+    <h1>KHARISMA</h1>
+    <div class="titre-trait"></div>
+    <p class="accroche">L'art d'habiter une présence — forgé par le stoïcisme.</p>
+  </header>
+
+  <section class="bloc">
+    <div class="bloc-titre">Les Trois Piliers</div>
+    <div class="grille">
+
+      <a class="carte" href="pages/presence.html" data-num="I">
+        <h3>La Présence</h3>
+        <span class="gloss">Être pleinement là. Le socle de tout.</span>
+        <span class="pont"><b>Pont stoïcien —</b> la prosochè (προσοχή), l'attention au présent.</span>
+      </a>
+
+      <a class="carte" href="pages/puissance.html" data-num="II">
+        <h3>La Puissance</h3>
+        <span class="gloss">La solidité tranquille. L'absence de besoin.</span>
+        <span class="pont"><b>Pont stoïcien —</b> la dichotomie du contrôle, l'autarcie.</span>
+      </a>
+
+      <a class="carte" href="pages/chaleur.html" data-num="III">
+        <h3>La Chaleur</h3>
+        <span class="gloss">La bienveillance rendue visible.</span>
+        <span class="pont"><b>Pont stoïcien —</b> l'oikeiosis, la philanthropie cosmopolite.</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="bloc-titre">Les Quatre Approfondissements</div>
+    <div class="grille">
+
+      <a class="carte" href="pages/voix.html" data-num="IV">
+        <h3>La Voix</h3>
+        <span class="gloss">Prosodie, tempo, registre grave — le pouvoir du silence.</span>
+      </a>
+
+      <a class="carte" href="pages/congruence.html" data-num="V">
+        <h3>La Congruence</h3>
+        <span class="gloss">L'alignement parole · corps · intention.</span>
+        <span class="pont"><b>Pont stoïcien —</b> l'homologia, vivre en accord avec soi.</span>
+      </a>
+
+      <a class="carte" href="pages/ethique.html" data-num="VI">
+        <h3>L'Éthique</h3>
+        <span class="gloss">Charisme socialisé vs personnalisé. Le sage contre le démagogue.</span>
+        <span class="pont"><b>Pont stoïcien —</b> le charisme au service de la vertu, jamais de l'ego.</span>
+      </a>
+
+      <a class="carte" href="pages/pratique.html" data-num="VII">
+        <h3>La Pratique</h3>
+        <span class="gloss">Exercices quotidiens, journal, progression.</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="passerelle">
+    <div class="grec">La Passerelle</div>
+    <p>Le charisme véritable n'est pas une technique de séduction : c'est le rayonnement d'une âme ordonnée.</p>
+    <blockquote>
+      « Ne te conduis pas comme si tu devais vivre dix mille ans. Pendant que tu vis, pendant que tu le peux, deviens homme de bien. »
+      <cite>— Marc Aurèle, Pensées, IV</cite>
+    </blockquote>
+  </section>
+
+  <footer>
+    <div class="sceau">⟡ GHOST ECOSYSTEM ⟡</div>
+    <a href="../dashboard/">↩ Retour au Dashboard</a>
+  </footer>
+
+</div>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+</script>
+</body>
+</html>

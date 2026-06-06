@@ -1,0 +1,103 @@
+/* ============================================================
+   KHARISMA — Design System partagé · Ghost Ecosystem
+   Noir/Bronze · Cinzel + Crimson Text · mobile-first
+   ============================================================ */
+
+:root{
+  --noir:#0a0a0a;
+  --noir-2:#121212;
+  --noir-3:#1a1a1a;
+  --bronze:#d4a843;
+  --bronze-dim:#9a7c34;
+  --bronze-glow:rgba(212,168,67,.14);
+  --texte:#e8e4da;
+  --texte-dim:#9c968a;
+  --serif:'Crimson Text',Georgia,serif;
+  --titre:'Cinzel',serif;
+  --bord:rgba(212,168,67,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--noir);color:var(--texte);
+  font-family:var(--serif);font-size:18px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background-image:radial-gradient(ellipse at 50% -10%, rgba(212,168,67,.06), transparent 60%);
+  min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+/* ---------- Hero générique ---------- */
+header.hero{text-align:center;padding:72px 0 40px}
+.grec{font-family:var(--serif);font-style:italic;color:var(--bronze);font-size:1.5rem;letter-spacing:.04em;opacity:.85}
+h1{font-family:var(--titre);font-weight:600;font-size:clamp(2.6rem,12vw,4.6rem);letter-spacing:.18em;color:var(--texte);margin:.1em 0 .15em;text-indent:.18em}
+.titre-trait{width:64px;height:1px;background:var(--bronze);margin:20px auto;opacity:.7}
+.accroche{font-family:var(--serif);font-style:italic;color:var(--texte-dim);font-size:1.15rem;max-width:34ch;margin:0 auto}
+
+/* ---------- Hub : cartes ---------- */
+.bloc{margin:48px 0}
+.bloc-titre{font-family:var(--titre);font-weight:500;font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;color:var(--bronze-dim);text-align:center;margin-bottom:26px}
+.grille{display:grid;gap:14px}
+a.carte{display:block;text-decoration:none;color:inherit;background:linear-gradient(160deg,var(--noir-3),var(--noir-2));border:1px solid var(--bord);border-radius:14px;padding:22px 24px;position:relative;overflow:hidden;transition:border-color .35s ease,transform .35s ease,box-shadow .35s ease}
+a.carte::before{content:attr(data-num);position:absolute;top:14px;right:20px;font-family:var(--titre);font-size:.7rem;letter-spacing:.2em;color:var(--bronze-dim);opacity:.55}
+a.carte:hover,a.carte:focus-visible{border-color:var(--bronze);transform:translateY(-3px);box-shadow:0 12px 40px -18px var(--bronze-glow),0 0 0 1px var(--bronze-glow)}
+.carte h3{font-family:var(--titre);font-weight:600;font-size:1.18rem;letter-spacing:.08em;color:var(--bronze);margin-bottom:5px}
+.carte .gloss{font-style:italic;color:var(--texte);font-size:1.02rem}
+.carte .pont{display:block;margin-top:9px;font-size:.92rem;color:var(--texte-dim);border-top:1px solid var(--bord);padding-top:9px}
+.carte .pont b{color:var(--bronze-dim);font-weight:600;font-style:normal}
+
+/* ---------- Passerelle (encart) ---------- */
+.passerelle{text-align:center;border:1px solid var(--bord);border-radius:16px;padding:34px 26px;margin:52px 0;background:radial-gradient(ellipse at 50% 0%,rgba(212,168,67,.05),transparent 70%)}
+.passerelle .grec{font-size:1.1rem}
+.passerelle p{color:var(--texte-dim);font-style:italic;margin:14px 0 22px;max-width:46ch;margin-inline:auto}
+.passerelle blockquote{font-family:var(--serif);font-style:italic;color:var(--texte);font-size:1.18rem;border-left:2px solid var(--bronze);padding-left:18px;text-align:left;max-width:42ch;margin:0 auto}
+.passerelle cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--bronze-dim);letter-spacing:.1em}
+
+/* ---------- Page de contenu (pilier) ---------- */
+.fil{font-family:var(--titre);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze-dim);text-align:center;padding-top:48px}
+.fil a{color:var(--bronze-dim);text-decoration:none}
+.fil a:hover{color:var(--bronze)}
+header.pilier{text-align:center;padding:18px 0 36px}
+header.pilier .num{font-family:var(--titre);color:var(--bronze-dim);letter-spacing:.3em;font-size:.8rem}
+header.pilier h1{font-size:clamp(2rem,9vw,3.4rem);letter-spacing:.1em;text-indent:.1em;margin:.15em 0}
+header.pilier .grec{font-size:1.2rem}
+
+article{font-size:1.12rem}
+article h2{font-family:var(--titre);font-weight:500;font-size:1.05rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);margin:42px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--bord)}
+article p{margin:0 0 18px}
+article p .lead{font-size:1.05em}
+article strong{color:var(--texte);font-weight:600}
+article em{color:var(--bronze-dim);font-style:italic}
+
+.tiret{color:var(--bronze);font-weight:600}
+
+ul.mecanique{list-style:none;margin:0 0 18px;padding:0}
+ul.mecanique li{position:relative;padding:10px 0 10px 26px;border-bottom:1px solid var(--bord)}
+ul.mecanique li:last-child{border-bottom:none}
+ul.mecanique li::before{content:'❧';position:absolute;left:0;top:10px;color:var(--bronze-dim);font-size:.9rem}
+ul.mecanique li b{color:var(--bronze);font-weight:600}
+
+.pull{font-family:var(--serif);font-style:italic;font-size:1.32rem;line-height:1.55;color:var(--texte);text-align:center;border-top:1px solid var(--bord);border-bottom:1px solid var(--bord);padding:26px 12px;margin:34px 0}
+
+.pont-box{border-left:2px solid var(--bronze);background:linear-gradient(90deg,rgba(212,168,67,.05),transparent);padding:20px 22px;margin:34px 0;border-radius:0 10px 10px 0}
+.pont-box .etiq{font-family:var(--titre);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);display:block;margin-bottom:10px}
+.pont-box .grec-inline{font-style:italic;color:var(--bronze)}
+
+.exercice{background:linear-gradient(160deg,var(--noir-3),var(--noir-2));border:1px solid var(--bord);border-radius:14px;padding:26px;margin:38px 0}
+.exercice .etiq{font-family:var(--titre);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);display:block;margin-bottom:6px}
+.exercice h3{font-family:var(--serif);font-style:italic;color:var(--texte);font-size:1.25rem;margin-bottom:14px;font-weight:400}
+.exercice ol{margin:0;padding-left:20px}
+.exercice ol li{margin-bottom:9px}
+
+/* ---------- Navigation bas de page ---------- */
+nav.suite{display:flex;justify-content:space-between;gap:14px;margin:48px 0 16px}
+nav.suite a{flex:1;text-decoration:none;color:var(--texte-dim);border:1px solid var(--bord);border-radius:12px;padding:16px 18px;transition:border-color .3s,color .3s}
+nav.suite a:hover{border-color:var(--bronze);color:var(--bronze)}
+nav.suite a small{display:block;font-family:var(--titre);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-dim);margin-bottom:4px}
+nav.suite a.next{text-align:right}
+
+footer{text-align:center;padding:34px 0 56px;color:var(--texte-dim);font-size:.9rem}
+footer a{color:var(--bronze-dim);text-decoration:none;letter-spacing:.12em;font-family:var(--titre);font-size:.78rem}
+footer a:hover{color:var(--bronze)}
+.sceau{font-family:var(--titre);letter-spacing:.3em;color:var(--bronze-dim);font-size:.72rem;margin-bottom:14px}

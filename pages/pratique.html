@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>La Pratique — KHARISMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/kharisma.css">
+<style>
+  /* Styles propres à la Pratique interactive */
+  .disciplines{list-style:none;margin:0 0 10px;padding:0}
+  .disciplines li{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--bord);border-radius:12px;margin-bottom:10px;background:linear-gradient(160deg,var(--noir-3),var(--noir-2));cursor:pointer;transition:border-color .3s}
+  .disciplines li:hover{border-color:var(--bronze-dim)}
+  .disciplines li.fait{border-color:var(--bronze)}
+  .coche{width:24px;height:24px;border:1.5px solid var(--bronze-dim);border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:var(--noir);font-size:.85rem;transition:background .3s,border-color .3s}
+  .disciplines li.fait .coche{background:var(--bronze);border-color:var(--bronze)}
+  .disciplines li .lib{font-family:var(--titre);font-size:.95rem;letter-spacing:.06em;color:var(--texte)}
+  .disciplines li.fait .lib{color:var(--bronze)}
+  .disciplines li .rom{font-family:var(--titre);font-size:.7rem;color:var(--bronze-dim);margin-left:auto;letter-spacing:.15em}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+  .stat{text-align:center;border:1px solid var(--bord);border-radius:12px;padding:18px 8px}
+  .stat .n{font-family:var(--titre);font-size:1.9rem;color:var(--bronze);line-height:1}
+  .stat .l{font-size:.78rem;color:var(--texte-dim);letter-spacing:.08em;margin-top:6px}
+
+  .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 4px}
+  .badge{font-family:var(--titre);font-size:.72rem;letter-spacing:.12em;border:1px solid var(--bord);border-radius:20px;padding:8px 14px;color:var(--texte-dim)}
+  .badge.acquis{border-color:var(--bronze);color:var(--bronze)}
+
+  textarea{width:100%;min-height:120px;background:var(--noir-2);border:1px solid var(--bord);border-radius:12px;color:var(--texte);font-family:var(--serif);font-size:1.05rem;padding:16px;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--bronze)}
+  .btn{font-family:var(--titre);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:transparent;color:var(--bronze);border:1px solid var(--bronze-dim);border-radius:10px;padding:12px 20px;cursor:pointer;transition:background .3s,color .3s;margin-top:12px}
+  .btn:hover{background:var(--bronze);color:var(--noir)}
+  .btn.lien{margin-left:10px;border-color:var(--bord);color:var(--texte-dim)}
+  .btn.lien:hover{background:transparent;color:var(--bronze);border-color:var(--bronze)}
+
+  .entree{border-left:2px solid var(--bronze-dim);padding:10px 0 10px 16px;margin:14px 0}
+  .entree .date{font-family:var(--titre);font-size:.7rem;letter-spacing:.14em;color:var(--bronze-dim);text-transform:uppercase}
+  .entree p{margin:6px 0 0;font-style:italic;color:var(--texte);font-size:1.02rem}
+  .vide{color:var(--texte-dim);font-style:italic;text-align:center;padding:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="fil"><a href="../index.html">KHARISMA</a> · Approfondissement VII</div>
+
+  <header class="pilier">
+    <div class="num">— VII —</div>
+    <div class="grec">ἄσκησις</div>
+    <h1>La Pratique</h1>
+    <div class="titre-trait"></div>
+    <p class="accroche">Le savoir ne change rien. L'exercice change tout.</p>
+  </header>
+
+  <article>
+
+    <h2>Les six disciplines du jour</h2>
+    <p>Coche chaque discipline pratiquée aujourd'hui. La régularité forge le charisme bien plus sûrement que l'intensité.</p>
+
+    <ul class="disciplines" id="disciplines">
+      <li data-id="presence"><span class="coche">✦</span><span class="lib">Présence</span><span class="rom">I</span></li>
+      <li data-id="puissance"><span class="coche">✦</span><span class="lib">Puissance</span><span class="rom">II</span></li>
+      <li data-id="chaleur"><span class="coche">✦</span><span class="lib">Chaleur</span><span class="rom">III</span></li>
+      <li data-id="voix"><span class="coche">✦</span><span class="lib">Voix</span><span class="rom">IV</span></li>
+      <li data-id="congruence"><span class="coche">✦</span><span class="lib">Congruence</span><span class="rom">V</span></li>
+      <li data-id="ethique"><span class="coche">✦</span><span class="lib">Éthique</span><span class="rom">VI</span></li>
+    </ul>
+
+    <div class="stats">
+      <div class="stat"><div class="n" id="streak">0</div><div class="l">jours d'affilée</div></div>
+      <div class="stat"><div class="n" id="total">0</div><div class="l">jours pratiqués</div></div>
+      <div class="stat"><div class="n" id="entrees">0</div><div class="l">notes au journal</div></div>
+    </div>
+
+    <div class="badges" id="badges"></div>
+
+    <h2>Le journal du soir</h2>
+    <p>Reprends l'examen stoïcien : qu'as-tu observé en toi aujourd'hui ?</p>
+    <textarea id="note" placeholder="Ce soir, j'ai remarqué que…"></textarea>
+    <div>
+      <button class="btn" id="save">Inscrire</button>
+      <button class="btn lien" id="export">Exporter (JSON)</button>
+    </div>
+
+    <div id="liste"></div>
+
+  </article>
+
+  <nav class="suite">
+    <a href="ethique.html"><small>↩ Approf. VI</small>L'Éthique</a>
+    <a class="next" href="../index.html"><small>Retour ↣</small>Les piliers</a>
+  </nav>
+
+  <footer>
+    <div class="sceau">⟡ GHOST ECOSYSTEM ⟡</div>
+    <a href="../index.html">KHARISMA</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var K = {
+    log:'kharisma_log',        // { "2026-06-06": ["presence","voix"], ... }
+    journal:'kharisma_journal' // [ {date, texte}, ... ]
+  };
+  function safeGet(k,def){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } }
+  function safeSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function ajd(){ return new Date().toISOString().slice(0,10); }
+
+  var log = safeGet(K.log,{});
+  var journal = safeGet(K.journal,[]);
+
+  // --- Disciplines ---
+  var ul = document.getElementById('disciplines');
+  function rendreDisciplines(){
+    var fait = log[ajd()] || [];
+    Array.prototype.forEach.call(ul.children, function(li){
+      if(fait.indexOf(li.dataset.id) > -1) li.classList.add('fait');
+      else li.classList.remove('fait');
+    });
+  }
+  ul.addEventListener('click', function(e){
+    var li = e.target.closest('li'); if(!li) return;
+    var d = ajd(); if(!log[d]) log[d]=[];
+    var i = log[d].indexOf(li.dataset.id);
+    if(i>-1) log[d].splice(i,1); else log[d].push(li.dataset.id);
+    if(log[d].length===0) delete log[d];
+    safeSet(K.log,log); rendreDisciplines(); rendreStats();
+  });
+
+  // --- Stats & streak ---
+  function calcStreak(){
+    var n=0, d=new Date();
+    for(;;){
+      var key=d.toISOString().slice(0,10);
+      if(log[key] && log[key].length>0){ n++; d.setDate(d.getDate()-1); }
+      else break;
+    }
+    return n;
+  }
+  var paliers=[{j:1,t:'I · Éveil'},{j:7,t:'II · Constance'},{j:21,t:'III · Habitude'},{j:30,t:'IV · Discipline'},{j:60,t:'V · Maîtrise'},{j:90,t:'VI · Rayonnement'}];
+  function rendreStats(){
+    var streak=calcStreak();
+    var total=Object.keys(log).length;
+    document.getElementById('streak').textContent=streak;
+    document.getElementById('total').textContent=total;
+    document.getElementById('entrees').textContent=journal.length;
+    var b=document.getElementById('badges'); b.innerHTML='';
+    paliers.forEach(function(p){
+      var el=document.createElement('span');
+      el.className='badge'+(streak>=p.j?' acquis':'');
+      el.textContent=(streak>=p.j?'✦ ':'')+p.t;
+      b.appendChild(el);
+    });
+  }
+
+  // --- Journal ---
+  var liste=document.getElementById('liste');
+  function rendreJournal(){
+    liste.innerHTML='';
+    if(journal.length===0){ liste.innerHTML='<p class="vide">Le journal est encore vierge.</p>'; return; }
+    journal.slice().reverse().forEach(function(en){
+      var div=document.createElement('div'); div.className='entree';
+      var d=document.createElement('div'); d.className='date'; d.textContent=en.date;
+      var p=document.createElement('p'); p.textContent=en.texte;
+      div.appendChild(d); div.appendChild(p); liste.appendChild(div);
+    });
+  }
+  document.getElementById('save').addEventListener('click', function(){
+    var t=document.getElementById('note').value.trim(); if(!t) return;
+    journal.push({date:ajd(), texte:t}); safeSet(K.journal,journal);
+    document.getElementById('note').value=''; rendreJournal(); rendreStats();
+  });
+  document.getElementById('export').addEventListener('click', function(){
+    var data={exporte:new Date().toISOString(), disciplines:log, journal:journal};
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='kharisma-export-'+ajd()+'.json'; a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  rendreDisciplines(); rendreStats(); rendreJournal();
+})();
+</script>
+</body>
+</html>
